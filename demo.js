@@ -167,6 +167,22 @@ const scenes = [
 ];
 let storyTimer;
 let storyStarted = false;
+let paymentFrame;
+const paymentTotal = stage.querySelector('.dossier-amount');
+const paymentFormat = new Intl.NumberFormat('en-US');
+
+function animatePayment() {
+  if (reduceMotion.matches) return;
+  paymentTotal.textContent = '₪0';
+  const start = performance.now();
+  function draw(now) {
+    const progress = Math.min(1, (now - start) / 780);
+    const total = Math.round((1 - (1 - progress) ** 3) * 40000);
+    paymentTotal.textContent = '₪' + paymentFormat.format(total);
+    if (progress < 1) paymentFrame = requestAnimationFrame(draw);
+  }
+  paymentFrame = requestAnimationFrame(draw);
+}
 
 function showScene(index) {
   const {title, text, duration} = scenes[index];
@@ -177,6 +193,10 @@ function showScene(index) {
   stage.classList.remove('scene-active');
   void stage.offsetWidth;
   stage.classList.add('scene-active');
+
+  cancelAnimationFrame(paymentFrame);
+  paymentTotal.textContent = '₪40,000';
+  if (index === scenes.length - 1) animatePayment();
 
   progressSegments.forEach((segment, i) => {
     segment.classList.toggle('done', i < index);
