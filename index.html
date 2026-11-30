@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LDY | בית לתביעות רכב</title>
 <meta name="description" content="בית לתביעות רכב והחזרים מחברות הביטוח. קשר ישיר עם הביטוח וליווי צמוד לאורך הטיפול.">
-<link rel="stylesheet" href="style.css?v=12">
-<script defer src="demo.js?v=12"></script>
+<link rel="stylesheet" href="style.css?v=13">
+<script defer src="demo.js?v=13"></script>
 </head>
 <body>
 <header class="shell nav">
@@ -37,6 +37,50 @@
 <li><img src="insurers/logo-4.png" alt="הפניקס" width="225" height="100"></li>
 <li><img src="insurers/logo-5.png" alt="הכשרה חברה לביטוח" width="300" height="83"></li>
 </ul>
+</div>
+</section>
+<section class="contact claim-section" id="contact" aria-labelledby="claim-title">
+<div class="shell contact-grid claim-grid">
+<div class="claim-intro"><p class="eyebrow"><i></i> פתיחת תיק</p><h2 id="claim-title">טופס תביעת רכב</h2><p>ממלאים את פרטי הקשר והאירוע, מצרפים מסמכים וממשיכים לייפוי כוח.</p><a class="phone" href="tel:+972533902747" dir="ltr">053-390-2747</a><a class="claim-live-link" href="https://ldy.co.il/">להגשת תביעה באתר הפעיל של LDY</a></div>
+<div class="claim-panel">
+<ol class="claim-steps" aria-label="שלבי הפתיחה"><li aria-current="step">פרטי קשר</li><li>פרטי האירוע</li><li>מסמכים ורכב</li><li>ייפוי כוח</li></ol>
+<form id="claim-form" autocomplete="off">
+<p class="demo-note">טופס הדגמה. השתמשו בפרטים ובקבצים לדוגמה בלבד. דבר אינו נשלח.</p>
+<fieldset class="claim-step">
+<legend tabindex="-1">פרטי קשר וביטוח</legend>
+<div class="claim-fields">
+<label>שם פרטי<input required></label>
+<label>שם משפחה<input required></label>
+<label>טלפון נייד<input type="tel" inputmode="tel" dir="ltr" minlength="9" maxlength="17" required></label>
+<label>אימייל (רשות)<input type="email" dir="ltr"></label>
+<label>איך הגעת אלינו?<input></label>
+<label>היכן אני מבוטח?<select id="insurance-status" required><option value="">בחרו תשובה</option><option value="insured">חברת ביטוח</option><option value="uninsured">אני לא מבוטח/ת</option></select></label>
+<label class="claim-full" id="insurer-detail" hidden>שם חברת הביטוח<input disabled required></label>
+</div>
+</fieldset>
+<fieldset class="claim-step" hidden disabled>
+<legend tabindex="-1">פרטי האירוע</legend>
+<div class="claim-fields">
+<label class="claim-full">תיאור האירוע<textarea rows="3" placeholder="ספרו בקצרה מה קרה" required></textarea></label>
+<label>תאריך האירוע<input type="date" required></label>
+<label>שעת האירוע<input type="time" required></label>
+<label>האם היה נהג ברכב?<select><option value="">בחרו תשובה</option><option>כן</option><option>לא</option></select></label>
+<label>האם זו תביעת צד ג׳?<select required><option value="">בחרו תשובה</option><option>כן</option><option>לא</option></select></label>
+<label class="claim-full">כתובת מלאה של מקום האירוע<input placeholder="רחוב, מספר ועיר"></label>
+</div>
+</fieldset>
+<fieldset class="claim-step" hidden disabled>
+<legend tabindex="-1">מסמכים וסטטוס הרכב</legend>
+<div class="claim-fields">
+<label class="claim-upload">צילום רישיון רכב<input type="file" accept="image/*,.pdf" multiple data-limit="2"><small>עד שני קבצים לדוגמה</small></label>
+<label class="claim-upload">תמונות ממקום האירוע<input type="file" accept="image/*" multiple data-limit="3"><small>עד שלוש תמונות לדוגמה</small></label>
+<label class="claim-full">האם הרכב תוקן?<select id="repair-status" required><option value="">בחרו תשובה</option><option value="yes">כן</option><option value="no">לא</option></select></label>
+<label class="claim-full" id="report-detail" hidden>איזה טיפול נדרש?<select disabled><option value="">בחרו אם רלוונטי</option><option>דוח גלובאלי</option><option>טוטאלוס (אובדן גמור)</option></select></label>
+</div>
+</fieldset>
+<div class="claim-actions"><button type="button" class="button outline claim-back" hidden>חזרה</button><button type="button" class="button primary claim-next">המשך לפרטי האירוע</button></div>
+</form>
+</div>
 </div>
 </section>
 <section id="claim-story" class="story" aria-labelledby="story-title">
@@ -136,25 +180,12 @@
 </div>
 </div>
 </section>
-<section class="contact" id="contact">
-<div class="shell contact-grid">
-<div><p class="eyebrow"><i></i> פתיחת פנייה</p><h2>בואו נדבר<br>על מה שקרה.</h2><p>השאירו פרטי קשר ונושא לפנייה ראשונית.</p><a class="phone" href="tel:+972533902747" dir="ltr">053-390-2747</a></div>
-<form id="claim-form">
-<p class="demo-note">טופס הדגמה בלבד. הפרטים אינם נשמרים או נשלחים.</p>
-<label>שם מלא<input name="name" autocomplete="off" placeholder="שם פרטי ומשפחה" required></label>
-<label>טלפון<input name="phone" type="tel" dir="ltr" placeholder="050-0000000" minlength="9" maxlength="17" autocomplete="off" required></label>
-<label>נושא הפנייה<select name="topic" required><option value="">בחרו נושא</option><option>נזק לרכב לאחר תאונה</option><option>תביעת צד ג׳</option><option>תשלום חלקי מהביטוח</option><option>עניין אחר</option></select></label>
-<button class="button primary" type="submit">הדגימו מה קורה אחרי השליחה</button>
-<p id="form-status" role="status" hidden></p>
-</form>
-</div>
-</section>
 <section class="shell faq" id="questions">
 <h2>שאלות נפוצות</h2>
 <details><summary>אפשר לפנות אם רכב אחר פגע בי?</summary><p>כן. אפשר לספר לצוות מה קרה ולבדוק אילו צעדים רלוונטיים למקרה.</p></details>
 <details><summary>מה עושים אחרי פגע וברח כשיש רק מספר רישוי?</summary><p>אפשר לפנות לצוות עם מספר הרישוי ותיאור מה שקרה, כדי לבדוק מה ניתן לעשות במקרה שלכם.</p></details>
 <details><summary>מה אם כבר קיבלתי תשלום חלקי?</summary><p>אפשר לפנות עם פרטי התשלום והמקרה כדי שהצוות יבדוק אם יש מקום להמשך טיפול.</p></details>
-<details><summary>צריך לצרף מסמכים כבר בפנייה הראשונה?</summary><p>אפשר להתחיל בפרטי קשר ובנושא הפנייה ולהכין את המסמכים בהמשך, לפי ההנחיה של הצוות.</p></details>
+<details><summary>צריך לצרף מסמכים כבר בפנייה הראשונה?</summary><p>אפשר להתחיל בפרטי קשר ולהוסיף בהמשך את פרטי האירוע והמסמכים שברשותכם.</p></details>
 </section>
 </main>
 <footer class="shell footer"><a class="brand" href="#"><span class="brand-mark"><img src="ldy-logo.png" alt="LDY תביעות רכב" width="600" height="600"></span></a><a href="mailto:support@ldy.co.il" dir="ltr">support@ldy.co.il</a><small>סקיצה להמחשה</small></footer>

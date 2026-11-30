@@ -29,18 +29,81 @@ controls.forEach((button, selected) => {
   });
 });
 const form = document.querySelector('#claim-form');
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  form.reset();
-  const status = document.querySelector('#form-status');
-  status.hidden = false;
-  status.textContent = 'הפרטים לא נשלחו. ההמחשה מדגימה מה קורה אחרי פתיחת פנייה.';
-  document.querySelector('#claim-story').scrollIntoView({behavior: reduceMotion.matches ? 'instant' : 'smooth'});
-  startStory(1);
+const claimPanels = [...form.querySelectorAll('.claim-step')];
+const claimSteps = [...document.querySelectorAll('.claim-steps li')];
+const nextClaim = form.querySelector('.claim-next');
+const backClaim = form.querySelector('.claim-back');
+const nextLabels = ['המשך לפרטי האירוע', 'המשך למסמכים ולרכב', 'המשך לייפוי כוח'];
+let claimStep = 0;
+
+function connectConditional(triggerId, detailId, showWhen) {
+  const select = document.getElementById(triggerId);
+  const detail = document.getElementById(detailId);
+  const control = detail.querySelector('input, select');
+  function update() {
+    const show = select.value === showWhen;
+    detail.hidden = !show;
+    control.disabled = !show;
+    if (!show) control.value = '';
+  }
+  select.addEventListener('change', update);
+  update();
+}
+
+connectConditional('insurance-status', 'insurer-detail', 'insured');
+connectConditional('repair-status', 'report-detail', 'yes');
+
+form.querySelectorAll('[data-limit]').forEach(input => {
+  input.addEventListener('change', () => {
+    const limit = Number(input.dataset.limit);
+    input.setCustomValidity(input.files.length > limit ? 'יש לבחור עד ' + limit + ' קבצים.' : '');
+    if (!input.validity.valid) input.reportValidity();
+  });
 });
 
+function showClaimStep(index, moveFocus = true) {
+  claimStep = index;
+  claimPanels.forEach((panel, i) => {
+    const active = i === index;
+    panel.hidden = !active;
+    panel.disabled = !active;
+  });
+  claimSteps.forEach((step, i) => {
+    step.classList.toggle('complete', i < index);
+    if (i === index) step.setAttribute('aria-current', 'step');
+    else step.removeAttribute('aria-current');
+  });
+  nextClaim.textContent = nextLabels[index];
+  backClaim.hidden = index === 0;
+  if (!moveFocus) return;
+  const heading = claimPanels[index].querySelector('legend');
+  heading.focus({preventScroll:true});
+  document.querySelector('.claim-panel').scrollIntoView({
+    block: 'start',
+    behavior: reduceMotion.matches ? 'instant' : 'smooth'
+  });
+}
 
+function advanceClaim() {
+  for (const control of claimPanels[claimStep].querySelectorAll('input, select, textarea')) {
+    if (!control.reportValidity()) return;
+  }
+  if (claimStep < claimPanels.length - 1) showClaimStep(claimStep + 1);
+  else {
+    form.reset();
+    document.querySelector('#insurance-status').dispatchEvent(new Event('change'));
+    document.querySelector('#repair-status').dispatchEvent(new Event('change'));
+    showClaimStep(0, false);
+    location.assign('power-of-attorney.html');
+  }
+}
 
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  advanceClaim();
+});
+nextClaim.addEventListener('click', advanceClaim);
+backClaim.addEventListener('click', () => showClaimStep(claimStep - 1));
 const track = document.querySelector('#review-track');
 const reviewCards = [...track.querySelectorAll('.review-glass')];
 const reviewTools = document.querySelector('.review-tools');
