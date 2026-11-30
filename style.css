@@ -408,3 +408,7 @@ details p{margin:10px 0 0}
 }
 
 .whatsapp-mark{display:inline-grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:#176649;color:#fff;vertical-align:middle}
+
+.hero #hero-title,.studio-edition .hero #hero-title{font-size:clamp(2.55rem,4.1vw,3.9rem);line-height:1.08;text-wrap:balance}
+.hero #hero-title em{display:block}
+@media(max-width:820px){.hero #hero-title,.studio-edition .hero #hero-title{font-size:clamp(2.15rem,6.7vw,3.15rem)}}
