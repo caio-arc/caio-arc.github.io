@@ -93,102 +93,57 @@ for (const card of reviewCards) {
 
 const theater = document.querySelector('.story-theater');
 const stage = theater.querySelector('.story-stage');
-const playStory = theater.querySelector('.story-play');
-const sceneButtons = [...theater.querySelectorAll('.story-steps button')];
 const sceneTitle = theater.querySelector('#story-scene-title');
 const sceneText = theater.querySelector('#story-scene-text');
+const progressSegments = [...theater.querySelectorAll('.story-progress li')];
 const scenes = [
-  ['הרכב נפגע', 'מתעדים את מה שקרה ופונים ל־LDY.'],
-  ['דנה וצוות LDY פותחים תיק', 'הצוות בודק מה נדרש ומרכז את פרטי האירוע והמסמכים.'],
-  ['LDY בקשר ישיר עם הביטוח', 'הצוות מנהל את הפנייה מול חברת הביטוח ומעדכן אתכם לאורך הטיפול.'],
-  ['כשהתביעה מאושרת, התשלום מועבר', 'צוות LDY מלווה אתכם גם בשלב קבלת התשלום לחשבון.']
+  {title: 'מתעדים את הנזק', text: 'שולחים ל־LDY תיאור של מה שקרה ותמונות אם יש.', duration: 1700},
+  {title: 'דנה וצוות LDY פותחים תיק', text: 'אנחנו מרכזים את הפרטים והמסמכים לתביעה.', duration: 1900},
+  {title: 'אנחנו מדברים ישירות עם הביטוח', text: 'צוות LDY מטפל בפנייה ומעדכן אתכם לאורך הדרך.', duration: 2100},
+  {title: 'התשלום התקבל בחשבון', text: 'בתביעה שאושרה, אנחנו מלווים אתכם עד קבלת התשלום.', duration: 1800}
 ];
-const sceneDurations = [1540, 1550, 1670, 1980];
-const speedControl = theater.querySelector('.story-speed select');
-const progressSegments = [...theater.querySelectorAll('.story-progress i')];
-let storySpeed = 1;
-let scene = 0;
 let storyTimer;
-let storyPlaying = false;
 let storyStarted = false;
 
 function showScene(index) {
-  scene = index;
+  const {title, text, duration} = scenes[index];
   stage.dataset.scene = index;
-  theater.style.setProperty('--scene-time', `${sceneDurations[index] / storySpeed}ms`);
-  stage.style.setProperty('--speed-scale', 1 / storySpeed);
-  progressSegments.forEach((segment, i) => {
-    segment.className = i < index ? 'done' : i === index ? 'now' : '';
-  });
+  theater.style.setProperty('--scene-time', duration + 'ms');
+  sceneTitle.textContent = title;
+  sceneText.textContent = text;
   stage.classList.remove('scene-active');
-  theater.classList.remove('story-running');
-  // Replaying the first scene also restarts the movement of the cars.
   void stage.offsetWidth;
   stage.classList.add('scene-active');
-  if (storyPlaying) theater.classList.add('story-running');
-  sceneTitle.textContent = scenes[index][0];
-  sceneText.textContent = scenes[index][1];
-  sceneButtons.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
-}
 
-function stopStory(label = 'נגנו שוב') {
-  clearTimeout(storyTimer);
-  storyPlaying = false;
-  theater.classList.remove('story-running');
-  playStory.textContent = label;
-}
+  progressSegments.forEach((segment, i) => {
+    segment.classList.toggle('done', i < index);
+    if (i === index) segment.setAttribute('aria-current', 'step');
+    else segment.removeAttribute('aria-current');
+  });
 
-function scheduleScene() {
   storyTimer = setTimeout(() => {
-    if (scene === scenes.length - 1) {
-      progressSegments[scene].className = 'done';
-      stopStory();
-      return;
+    if (index + 1 < scenes.length) showScene(index + 1);
+    else {
+      theater.classList.remove('story-running');
+      progressSegments[index].classList.add('done');
     }
-    showScene(scene + 1);
-    scheduleScene();
-  }, sceneDurations[scene] / storySpeed);
+  }, duration);
 }
 
 function startStory(index) {
   storyStarted = true;
-  stopStory();
-  storyPlaying = true;
+  clearTimeout(storyTimer);
+  theater.classList.add('story-running');
   showScene(index);
-  playStory.textContent = 'עצרו את ההמחשה';
-  scheduleScene();
 }
 
-playStory.addEventListener('click', () => {
-  if (storyPlaying) {
-    stopStory('נגנו שוב');
-    stage.classList.remove('scene-active');
-    return;
-  }
-  startStory(0);
-});
-
-sceneButtons.forEach((button, index) => button.addEventListener('click', () => {
-  storyStarted = true;
-  stopStory();
-  showScene(index);
-}));
-
-
-document.querySelector('.story-jump').addEventListener('click', () => startStory(0));
-
-if ('IntersectionObserver' in window && !reduceMotion.matches) {
+if ('IntersectionObserver' in window) {
   const storyInView = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     storyInView.disconnect();
     if (!storyStarted) startStory(0);
-  }, {threshold:.34});
+  }, {threshold:.28});
   storyInView.observe(stage);
+} else {
+  startStory(0);
 }
-
-
-speedControl.addEventListener('change', () => {
-  storySpeed = Number(speedControl.value);
-  if (storyPlaying) startStory(scene);
-  else stage.style.setProperty('--speed-scale', 1 / storySpeed);
-});
