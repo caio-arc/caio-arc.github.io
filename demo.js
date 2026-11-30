@@ -145,15 +145,6 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.services, .case-demo, .reviews-grid').forEach(section => reveal.observe(section));
 }
 
-for (const card of reviewCards) {
-  card.addEventListener('pointermove', event => {
-    if (reduceMotion.matches || event.pointerType !== 'mouse') return;
-    const bounds = card.getBoundingClientRect();
-    card.style.setProperty('--shine-x', `${event.clientX - bounds.left}px`);
-    card.style.setProperty('--shine-y', `${event.clientY - bounds.top}px`);
-  });
-}
-
 const theater = document.querySelector('.story-theater');
 const stage = theater.querySelector('.story-stage');
 const sceneTitle = theater.querySelector('#story-scene-title');
@@ -163,10 +154,10 @@ const scenes = [
   {title: 'מתעדים את הנזק', text: 'שולחים ל־LDY תיאור של מה שקרה ותמונות אם יש.', duration: 1700},
   {title: 'דנה וצוות LDY פותחים תיק', text: 'אנחנו מרכזים את הפרטים והמסמכים לתביעה.', duration: 1900},
   {title: 'אנחנו מדברים ישירות עם הביטוח', text: 'צוות LDY מטפל בפנייה ומעדכן אתכם לאורך הדרך.', duration: 2100},
-  {title: 'התשלום התקבל בחשבון', text: 'בתביעה שאושרה, אנחנו מלווים אתכם עד קבלת התשלום.', duration: 1800}
+  {title: 'חברת הביטוח העבירה את התשלום', text: 'התשלום מתקבל בחשבון הלקוח. LDY מלווה אתכם עד קבלתו.', duration: 2600}
 ];
 let storyTimer;
-let storyStarted = false;
+let storyVisible = false;
 let paymentFrame;
 const paymentTotal = stage.querySelector('.dossier-amount');
 const paymentFormat = new Intl.NumberFormat('en-US');
@@ -204,29 +195,28 @@ function showScene(index) {
     else segment.removeAttribute('aria-current');
   });
 
-  storyTimer = setTimeout(() => {
-    if (index + 1 < scenes.length) showScene(index + 1);
-    else {
-      theater.classList.remove('story-running');
-      progressSegments[index].classList.add('done');
-    }
-  }, duration);
+  storyTimer = setTimeout(() => showScene((index + 1) % scenes.length), duration);
 }
 
-function startStory(index) {
-  storyStarted = true;
+function updateStoryPlayback() {
   clearTimeout(storyTimer);
-  theater.classList.add('story-running');
-  showScene(index);
+  cancelAnimationFrame(paymentFrame);
+  const active = storyVisible && !document.hidden;
+  theater.classList.toggle('story-running', active);
+  if (active) showScene(0);
 }
 
 if ('IntersectionObserver' in window) {
+  const visibilityThreshold = .28;
   const storyInView = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    storyInView.disconnect();
-    if (!storyStarted) startStory(0);
-  }, {threshold:.28});
+    const visible = entry.isIntersecting && entry.intersectionRatio >= visibilityThreshold;
+    if (visible === storyVisible) return;
+    storyVisible = visible;
+    updateStoryPlayback();
+  }, {threshold: visibilityThreshold});
   storyInView.observe(stage);
 } else {
-  startStory(0);
+  storyVisible = true;
+  updateStoryPlayback();
 }
+document.addEventListener('visibilitychange', updateStoryPlayback);

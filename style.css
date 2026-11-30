@@ -128,19 +128,17 @@ details p{margin:10px 0 0}
 @media(min-width:1060px){.services{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:821px) and (max-width:1059px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-.reviews{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(55px,8vw,92px);background:#f8efe4;color:#28201b}
-.reviews::before{content:"";position:absolute;inset:-85px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 14% 18%,#ffe4ab 0,transparent 46%),radial-gradient(ellipse at 81% 86%,#e5c3a6 0,transparent 45%),radial-gradient(ellipse at 51% 34%,#ffffff 0,transparent 47%)}
+.reviews{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(55px,8vw,92px);background:#25211e;color:#fff5e7}
 .reviews-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-block-end:27px}
 .reviews-heading h2{margin:0;font-size:clamp(2rem,4vw,3.65rem)}
-.reviews-heading a{color:#513b2d;text-decoration:underline;text-underline-offset:5px}
+.reviews-heading a{color:#e6c49b;text-decoration:underline;text-underline-offset:5px}
 .reviews-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.review-glass{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;gap:14px;min-height:218px;margin:0;padding:24px;border:1px solid #fff;border-radius:25px;background:linear-gradient(145deg,#ffffffbf,#ffffff61 55%,#fff3e7bb);box-shadow:inset 0 2px 6px #fff,inset 0 -1px 3px #ba906746,0 10px 30px #8f5e3426;backdrop-filter:blur(18px) saturate(1.2)}
-.review-glass::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 94% 3%,#fff9 0,transparent 43%);pointer-events:none}
-.review-glass .stars{justify-self:start;direction:ltr;color:#8d470b;letter-spacing:.15em;font-size:.98rem}
+.review-glass{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;gap:14px;min-height:218px;margin:0;padding:24px;border:1px solid #806d58;border-radius:14px;background:#332b25}
+.review-glass .stars{justify-self:start;direction:ltr;color:#edbc7b;letter-spacing:.15em;font-size:.98rem}
 .review-glass blockquote{font-size:clamp(1.12rem,1.5vw,1.35rem);font-weight:700;margin:0;line-height:1.48}
-.review-glass figcaption{display:flex;align-items:center;gap:10px;padding-block-start:12px;border-top:1px solid #8a5d3a29;font-weight:800}
-.review-glass small{display:block;color:#655245;font-size:.81rem;font-weight:500}
-.review-initial{display:grid;place-items:center;flex:0 0 37px;height:37px;border:1px solid #a6754740;border-radius:50%;background:#fff8ebba;color:#753d15}
+.review-glass figcaption{display:flex;align-items:center;gap:10px;padding-block-start:12px;border-top:1px solid #71604f;font-weight:800}
+.review-glass small{display:block;color:#dfcbb5;font-size:.81rem;font-weight:500}
+.review-initial{display:grid;place-items:center;flex:0 0 37px;height:37px;border:1px solid #a6754740;border-radius:50%;background:#4c3b2d;color:#ffd19a}
 @media(max-width:820px){.reviews-grid{grid-template-columns:1fr}.review-glass{min-height:0}}
 
 .services-intro{max-width:61ch;color:var(--muted);font-size:1.13rem;margin:-12px 0 26px}
@@ -151,13 +149,11 @@ details p{margin:10px 0 0}
 .footer .brand-mark img{width:96px;height:96px}
 
 .reviews-grid{--review-gap:18px;display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 2 * var(--review-gap)) / 3);gap:var(--review-gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#aa744e66 transparent;padding-block:5px 14px}
-.review-glass{scroll-snap-align:start;min-height:222px;box-shadow:inset 0 2px 6px #fff,inset 0 -1px 3px #ba906746,0 5px 13px #8f5e341d}
-.review-glass::after{content:"";position:absolute;z-index:-1;inset:0;opacity:0;pointer-events:none;background:radial-gradient(160px circle at var(--shine-x,50%) var(--shine-y,40%),#fff9,transparent 90%);transition:opacity .28s}
-.review-glass:hover::after{opacity:1}
-.review-tools{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 10px;color:#513b2d}
+.review-glass{scroll-snap-align:start;min-height:222px;box-shadow:0 8px 20px #100a071c}
+.review-tools{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 10px;color:#e6c49b}
 .review-tools[hidden]{display:none}
-.review-tools button{min-height:42px;border:1px solid #b993745c;border-radius:50px;background:#fff9f0b8;color:#412d1f;font-weight:800;padding:6px 16px}
-.review-tools button:hover:not(:disabled){background:#fff}
+.review-tools button{min-height:42px;border:1px solid #b993745c;border-radius:50px;background:#392f28;color:#fff1dd;font-weight:800;padding:6px 16px}
+.review-tools button:hover:not(:disabled){background:#514034}
 .review-tools button:disabled{opacity:.42;cursor:default}
 .review-position{min-width:99px;text-align:center;font-variant-numeric:tabular-nums}
 .portrait-trace{position:absolute;inset:0;z-index:-1;border-radius:inherit;overflow:hidden;pointer-events:none}
@@ -339,3 +335,18 @@ details p{margin:10px 0 0}
 .studio-edition .story{background:#f0e8dc}
 .studio-edition .story-theater{border-radius:8px;box-shadow:10px 11px 0 #c9ad8a}
 @media(max-width:820px){.studio-edition .hero{grid-template-columns:1fr;gap:26px;padding-block:36px 51px}.studio-edition .portrait{width:min(100%,420px)}}
+
+.insurer-logos img{width:auto;height:auto;max-width:min(100%,165px);max-height:61px;object-fit:contain}
+.insurer-logos li:nth-child(2) img{max-height:55px}
+.insurer-logos li:nth-child(5) img{max-width:min(100%,173px)}
+.insurer-logos li{min-height:100px;padding-block:12px}
+.dossier-recipient span:last-child{display:none}
+[data-scene="3"] .dossier-recipient span:first-child{display:none}
+[data-scene="3"] .dossier-recipient span:last-child{display:inline;color:#e1edcf}
+[data-scene="3"] .dossier-wire{background:#aaca9582}
+[data-scene="3"] .dossier-wire::after{background:#d3e8aa;box-shadow:0 0 14px #cbe396}
+[data-scene="3"] .dossier-paid strong{font-size:clamp(1.02rem,2.4vw,1.65rem)}
+@media(prefers-reduced-motion:no-preference){
+  [data-scene="3"].scene-active .dossier-wire::after{animation:dossier-delivery 1s .15s ease both reverse}
+}
+@media(max-width:600px){.insurer-logos li{min-height:75px}.insurer-logos img,.insurer-logos li:nth-child(2) img{max-height:44px}}
