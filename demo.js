@@ -103,7 +103,10 @@ const scenes = [
   ['LDY בקשר ישיר עם הביטוח', 'הצוות מנהל את הפנייה מול חברת הביטוח ומעדכן אתכם לאורך הטיפול.'],
   ['כשהתביעה מאושרת, התשלום מועבר', 'צוות LDY מלווה אתכם גם בשלב קבלת התשלום לחשבון.']
 ];
-const sceneDuration = 3300;
+const sceneDurations = [1540, 1550, 1670, 1980];
+const speedControl = theater.querySelector('.story-speed select');
+const progressSegments = [...theater.querySelectorAll('.story-progress i')];
+let storySpeed = 1;
 let scene = 0;
 let storyTimer;
 let storyPlaying = false;
@@ -112,44 +115,53 @@ let storyStarted = false;
 function showScene(index) {
   scene = index;
   stage.dataset.scene = index;
+  theater.style.setProperty('--scene-time', `${sceneDurations[index] / storySpeed}ms`);
+  stage.style.setProperty('--speed-scale', 1 / storySpeed);
+  progressSegments.forEach((segment, i) => {
+    segment.className = i < index ? 'done' : i === index ? 'now' : '';
+  });
   stage.classList.remove('scene-active');
+  theater.classList.remove('story-running');
   // Replaying the first scene also restarts the movement of the cars.
   void stage.offsetWidth;
   stage.classList.add('scene-active');
+  if (storyPlaying) theater.classList.add('story-running');
   sceneTitle.textContent = scenes[index][0];
   sceneText.textContent = scenes[index][1];
   sceneButtons.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
 }
 
-function stopStory(label = 'הפעילו מחדש') {
+function stopStory(label = 'נגנו שוב') {
   clearTimeout(storyTimer);
   storyPlaying = false;
+  theater.classList.remove('story-running');
   playStory.textContent = label;
 }
 
 function scheduleScene() {
   storyTimer = setTimeout(() => {
     if (scene === scenes.length - 1) {
+      progressSegments[scene].className = 'done';
       stopStory();
       return;
     }
     showScene(scene + 1);
     scheduleScene();
-  }, sceneDuration);
+  }, sceneDurations[scene] / storySpeed);
 }
 
 function startStory(index) {
   storyStarted = true;
   stopStory();
-  showScene(index);
   storyPlaying = true;
+  showScene(index);
   playStory.textContent = 'עצרו את ההמחשה';
   scheduleScene();
 }
 
 playStory.addEventListener('click', () => {
   if (storyPlaying) {
-    stopStory('הפעילו מחדש');
+    stopStory('נגנו שוב');
     stage.classList.remove('scene-active');
     return;
   }
@@ -173,3 +185,10 @@ if ('IntersectionObserver' in window && !reduceMotion.matches) {
   }, {threshold:.34});
   storyInView.observe(stage);
 }
+
+
+speedControl.addEventListener('change', () => {
+  storySpeed = Number(speedControl.value);
+  if (storyPlaying) startStory(scene);
+  else stage.style.setProperty('--speed-scale', 1 / storySpeed);
+});
