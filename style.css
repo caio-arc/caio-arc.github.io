@@ -406,3 +406,5 @@ details p{margin:10px 0 0}
  .studio-edition .hero h1{font-size:clamp(2.35rem,7.2vw,3.5rem)}
  .studio-edition .portrait{width:min(100%,390px)}
 }
+
+.whatsapp-mark{display:inline-grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:#176649;color:#fff;vertical-align:middle}
